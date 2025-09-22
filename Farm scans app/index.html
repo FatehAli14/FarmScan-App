@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmScan - Smart Crop Protection</title>
+
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#2E7D32">
+    <meta name="description" content="Smart crop protection system with AI-powered pest detection and soil monitoring">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FarmScan">
+    
+    <!-- CDN Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#2E7D32',
+                        'secondary': '#4CAF50',
+                        'accent': '#8BC34A',
+                        'warning': '#FF9800',
+                        'danger': '#F44336',
+                        'info': '#2196F3'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 bg-primary flex items-center justify-center z-50">
+        <div class="text-center text-white">
+            <div class="mb-4">
+                <i class="fas fa-seedling text-6xl"></i>
+            </div>
+            <h1 class="text-2xl font-bold mb-2">FarmScan</h1>
+            <p class="text-sm opacity-80">Smart Crop Protection</p>
+            <div class="mt-4">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Selection Screen -->
+    <div id="language-screen" class="hidden fixed inset-0 bg-white z-40">
+        <div class="flex flex-col h-full">
+            <div class="bg-primary text-white p-6">
+                <div class="text-center">
+                    <i class="fas fa-language text-4xl mb-4"></i>
+                    <h2 class="text-xl font-bold" data-translate="select_language">Select Language</h2>
+                    <p class="text-sm opacity-80" data-translate="choose_preferred">Choose your preferred language</p>
+                </div>
+            </div>
+            
+            <div class="flex-1 p-6">
+                <div class="space-y-4">
+                    <button class="language-btn w-full p-4 border-2 border-gray-200 rounded-lg text-left hover:border-primary hover:bg-green-50 transition-all" data-lang="en">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">🇬🇧</span>
+                            <div>
+                                <div class="font-semibold">English</div>
+                                <div class="text-sm text-gray-600">English</div>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="language-btn w-full p-4 border-2 border-gray-200 rounded-lg text-left hover:border-primary hover:bg-green-50 transition-all" data-lang="kn">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">🇮🇳</span>
+                            <div>
+                                <div class="font-semibold">ಕನ್ನಡ</div>
+                                <div class="text-sm text-gray-600">Kannada</div>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="language-btn w-full p-4 border-2 border-gray-200 rounded-lg text-left hover:border-primary hover:bg-green-50 transition-all" data-lang="ta">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">🇮🇳</span>
+                            <div>
+                                <div class="font-semibold">தமிழ்</div>
+                                <div class="text-sm text-gray-600">Tamil</div>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="language-btn w-full p-4 border-2 border-gray-200 rounded-lg text-left hover:border-primary hover:bg-green-50 transition-all" data-lang="te">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">🇮🇳</span>
+                            <div>
+                                <div class="font-semibold">తెలుగు</div>
+                                <div class="text-sm text-gray-600">Telugu</div>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="language-btn w-full p-4 border-2 border-gray-200 rounded-lg text-left hover:border-primary hover:bg-green-50 transition-all" data-lang="hi">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">🇮🇳</span>
+                            <div>
+                                <div class="font-semibold">हिन्दी</div>
+                                <div class="text-sm text-gray-600">Hindi</div>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Onboarding Screens -->
+    <div id="onboarding-screen" class="hidden fixed inset-0 bg-white z-30">
+        <!-- Onboarding slides will be dynamically loaded -->
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" class="hidden min-h-screen flex flex-col">
+        <!-- Top Navigation -->
+        <header class="bg-primary text-white shadow-lg">
+            <div class="flex items-center justify-between p-4">
+                <div class="flex items-center">
+                    <i class="fas fa-seedling text-xl mr-3"></i>
+                    <span class="font-bold text-lg">FarmScan</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="notification-btn" class="relative p-2">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span id="notification-count" class="hidden absolute -top-1 -right-1 bg-red-500 text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button id="profile-btn" class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Screen Container -->
+        <main class="flex-1 overflow-hidden">
+            <!-- Dashboard Screen -->
+            <div id="dashboard-screen" class="screen h-full overflow-y-auto">
+                <!-- Content will be loaded here -->
+            </div>
+
+            <!-- Crop Monitoring Screen -->
+            <div id="monitoring-screen" class="screen hidden h-full overflow-y-auto">
+                <!-- Content will be loaded here -->
+            </div>
+
+            <!-- Soil Health Screen -->
+            <div id="soil-screen" class="screen hidden h-full overflow-y-auto">
+                <!-- Content will be loaded here -->
+            </div>
+
+            <!-- Alerts Screen -->
+            <div id="alerts-screen" class="screen hidden h-full overflow-y-auto">
+                <!-- Content will be loaded here -->
+            </div>
+
+            <!-- Settings Screen -->
+            <div id="settings-screen" class="screen hidden h-full overflow-y-auto">
+                <!-- Content will be loaded here -->
+            </div>
+
+            <!-- Profile Screen -->
+            <div id="profile-screen" class="screen hidden h-full overflow-y-auto">
+                <!-- Content will be loaded here -->
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bg-white border-t border-gray-200 safe-area-bottom">
+            <div class="flex justify-around py-2">
+                <button class="nav-btn flex flex-col items-center py-2 px-4 text-primary" data-screen="dashboard">
+                    <i class="fas fa-home text-xl mb-1"></i>
+                    <span class="text-xs font-medium" data-translate="home">Home</span>
+                </button>
+                <button class="nav-btn flex flex-col items-center py-2 px-4 text-gray-500" data-screen="monitoring">
+                    <i class="fas fa-camera text-xl mb-1"></i>
+                    <span class="text-xs font-medium" data-translate="monitor">Monitor</span>
+                </button>
+                <button class="nav-btn flex flex-col items-center py-2 px-4 text-gray-500" data-screen="soil">
+                    <i class="fas fa-seedling text-xl mb-1"></i>
+                    <span class="text-xs font-medium" data-translate="soil">Soil</span>
+                </button>
+                <button class="nav-btn flex flex-col items-center py-2 px-4 text-gray-500" data-screen="alerts">
+                    <i class="fas fa-exclamation-triangle text-xl mb-1"></i>
+                    <span class="text-xs font-medium" data-translate="alerts">Alerts</span>
+                </button>
+                <button class="nav-btn flex flex-col items-center py-2 px-4 text-gray-500" data-screen="settings">
+                    <i class="fas fa-cog text-xl mb-1"></i>
+                    <span class="text-xs font-medium" data-translate="settings">Settings</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Notification Panel -->
+    <div id="notification-panel" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50">
+        <div class="absolute top-0 right-0 w-full max-w-sm h-full bg-white shadow-xl">
+            <div class="flex flex-col h-full">
+                <div class="bg-primary text-white p-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg" data-translate="notifications">Notifications</h3>
+                        <button id="close-notifications" class="text-white">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="notification-list" class="flex-1 overflow-y-auto p-4">
+                    <!-- Notifications will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Install Prompt -->
+    <div id="install-prompt" class="hidden fixed bottom-20 left-4 right-4 bg-primary text-white p-4 rounded-lg shadow-lg">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="font-semibold" data-translate="install_app">Install App</div>
+                <div class="text-sm opacity-80" data-translate="install_desc">Add to home screen for better experience</div>
+            </div>
+            <div class="flex space-x-2">
+                <button id="install-dismiss" class="px-3 py-1 text-xs border border-white border-opacity-30 rounded">
+                    <span data-translate="dismiss">Dismiss</span>
+                </button>
+                <button id="install-accept" class="px-3 py-1 text-xs bg-white text-primary rounded font-semibold">
+                    <span data-translate="install">Install</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/screens/dashboard.js"></script>
+    <script src="js/screens/monitoring.js"></script>
+    <script src="js/screens/soil.js"></script>
+    <script src="js/screens/alerts.js"></script>
+    <script src="js/screens/settings.js"></script>
+    <script src="js/screens/profile.js"></script>
+    <script src="js/pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# VyuhaTech 2.0 - Image Assets Directory
+
+This directory should contain the PWA icon assets referenced in manifest.json:
+
+## Required Icon Files:
+- icon-72x72.png
+- icon-96x96.png 
+- icon-128x128.png
+- icon-144x144.png
+- icon-152x152.png
+- icon-192x192.png
+- icon-384x384.png
+- icon-512x512.png
+
+## Icon Design Guidelines:
+- Use the VyuhaTech logo with seedling/leaf motif
+- Primary color: #2E7D32 (green)
+- Background: White or transparent
+- Simple, clear design for visibility at small sizes
+- Include app name for larger icons
+
+## Generating Icons:
+You can use online PWA icon generators or design tools to create these icons from a high-resolution source image of your VyuhaTech logo.
